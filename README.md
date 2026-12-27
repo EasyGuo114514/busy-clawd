@@ -27,6 +27,23 @@ claude plugin update busy-clawd
 
 **To remove him:** `claude plugin uninstall busy-clawd`
 
+## DeepSeek Harness
+
+A DeepSeek Harness (web) port lives in [`hosts/deepseek-harness`](hosts/deepseek-harness). He stands on the top edge of the message box and acts out what the Harness agent is doing; the drawings, scenes and motion are the same engine in `hooks/`.
+
+**From a checkout**, with the `dsh` command on your `PATH`:
+
+```
+dsh plugin --profile web add ./hosts/deepseek-harness
+dsh web
+```
+
+**To remove him:** `dsh plugin --profile web remove busy-clawd-dsh`
+
+He looks only at the kind of a step or tool, its status and the tool's name — never at message text, reasoning text or tool arguments. The wardrobe is not part of this port, and neither are the paper planes and letters between sessions. See [`hosts/deepseek-harness/README.md`](hosts/deepseek-harness/README.md) for what he acts out and how to build and test him.
+
+**Not supported: Cursor, Grok Bot and WorkBuddy AI (international).** Their public plugin APIs have no way to draw beside or over the message box: Cursor's plugins cover rules, skills, agents, commands, MCP and hooks; Grok Bot's MCP Apps render a card inside the conversation when a tool is called; WorkBuddy AI's plugins cover skills, agents, hooks, MCP and LSP, and its MCP Apps widgets appear only on a tool call. Rather than patch closed clients, this repository leaves them out.
+
 ## While Claude works
 
 <table>
